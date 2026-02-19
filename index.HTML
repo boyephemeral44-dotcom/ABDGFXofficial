@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABD GFX | 3D Graphics Design</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+header{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+header h1{
+  color:#00f7ff;
+  font-size:28px;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:25px;
+  transition:0.3s;
+  font-weight:500;
+}
+
+nav a:hover{
+  color:#00f7ff;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  background:linear-gradient(135deg,#000000,#111111);
+}
+
+.hero h2{
+  font-size:60px;
+  background:linear-gradient(90deg,#00f7ff,#ff00c8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:float 3s ease-in-out infinite;
+}
+
+.hero p{
+  margin-top:15px;
+  color:#ccc;
+  font-size:20px;
+}
+
+@keyframes float{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0px);}
+}
+
+.services{
+  padding:100px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:30px;
+  text-align:center;
+  transition:0.4s;
+  transform-style:preserve-3d;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  cursor:pointer;
+}
+
+.card h3{
+  color:#00f7ff;
+  margin-bottom:15px;
+}
+
+.card p{
+  color:#bbb;
+  font-size:15px;
+}
+
+.card:hover{
+  transform:rotateY(15deg) rotateX(10deg) scale(1.05);
+  box-shadow:0 20px 40px rgba(0,255,255,0.4);
+}
+
+.gallery{
+  padding:50px 60px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  transition:0.5s;
+}
+
+.gallery img{
+  width:250px;
+  height:150px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05) rotateY(10deg);
+}
+
+.contact{
+  padding:100px 20px;
+  text-align:center;
+  background:#111;
+}
+
+.contact h2{
+  color:#ff00c8;
+  margin-bottom:20px;
+  font-size:35px;
+}
+
+.contact p{
+  margin:8px 0;
+  color:#ddd;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ABD GFX</h1>
+<nav>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Professional 3D Graphics Designing</h2>
+<p>Creative • Modern • Dynamic</p>
+</section>
+
+<section class="services" id="services">
+
+<div class="card" onclick="showGallery('thumbnails')">
+<h3>Professional Thumbnails</h3>
+<p>High converting YouTube & social media thumbnails.</p>
+</div>
+
+<div class="card" onclick="showGallery('islamic')">
+<h3>Islamic Posters</h3>
+<p>Beautiful & respectful Islamic event designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('banners')">
+<h3>Banners</h3>
+<p>Eye-catching promotional banner designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('flyers')">
+<h3>Flyers</h3>
+<p>Modern business & event flyer designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('wedding')">
+<h3>Wedding & Invitation Cards</h3>
+<p>Elegant wedding & invitation card designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('business')">
+<h3>Business Cards</h3>
+<p>Premium professional visiting card designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('political')">
+<h3>Political Posters</h3>
+<p>Campaign & awareness political designs.</p>
+</div>
+
+<div class="card" onclick="showGallery('other')">
+<h3>Other Graphic Designs</h3>
+<p>All types of graphic services except logo.</p>
+</div>
+
+</section>
+
+<section class="gallery" id="gallery">
+<h2 style="text-align:center; width:100%; margin-bottom:30px;">Gallery</h2>
+<div id="gallery-content"></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact ABD GFX</h2>
+<p>Email: aw4046774@gmail.com</p>
+<p>Phone: 03220454864</p>
+</section>
+
+<footer>
+© 2026 ABD GFX | All Rights Reserved
+</footer>
+
+<script>
+const posters = {
+  thumbnails:[
+    'https://via.placeholder.com/250x150?text=Thumbnail+1',
+    'https://via.placeholder.com/250x150?text=Thumbnail+2'
+  ],
+  islamic:[
+    'https://via.placeholder.com/250x150?text=Islamic+Poster+1',
+    'https://via.placeholder.com/250x150?text=Islamic+Poster+2'
+  ],
+  banners:[
+    'https://via.placeholder.com/250x150?text=Banner+1',
+    'https://via.placeholder.com/250x150?text=Banner+2'
+  ],
+  flyers:[
+    'https://via.placeholder.com/250x150?text=Flyer+1',
+    'https://via.placeholder.com/250x150?text=Flyer+2'
+  ],
+  wedding:[
+    'https://via.placeholder.com/250x150?text=Wedding+1',
+    'https://via.placeholder.com/250x150?text=Wedding+2'
+  ],
+  business:[
+    'https://via.placeholder.com/250x150?text=Business+1',
+    'https://via.placeholder.com/250x150?text=Business+2'
+  ],
+  political:[
+    'https://via.placeholder.com/250x150?text=Political+1',
+    'https://via.placeholder.com/250x150?text=Political+2'
+  ],
+  other:[
+    'https://via.placeholder.com/250x150?text=Other+1',
+    'https://via.placeholder.com/250x150?text=Other+2'
+  ]
+};
+
+function showGallery(category){
+  const gallery = document.getElementById('gallery-content');
+  gallery.innerHTML='';
+  posters[category].forEach(img=>{
+    const image=document.createElement('img');
+    image.src=img;
+    gallery.appendChild(image);
+  });
+}
+</script>
+
+</body>
+</html>
